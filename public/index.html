@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redmine Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Redmine Dashboard</h1>
+    <nav>
+      <button class="nav-btn active" data-view="projects">프로젝트</button>
+      <button class="nav-btn" data-view="issues">이슈</button>
+      <button class="nav-btn" data-view="time-entries">시간 기록</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 프로젝트 뷰 -->
+    <section id="view-projects" class="view active">
+      <div class="section-header">
+        <h2>프로젝트 목록</h2>
+      </div>
+      <div id="projects-list" class="card-grid"></div>
+    </section>
+
+    <!-- 이슈 뷰 -->
+    <section id="view-issues" class="view">
+      <div class="section-header">
+        <h2>이슈 목록</h2>
+        <div class="filters">
+          <select id="filter-project">
+            <option value="">전체 프로젝트</option>
+          </select>
+          <select id="filter-status">
+            <option value="">전체 상태</option>
+            <option value="open">진행중</option>
+            <option value="closed">완료</option>
+          </select>
+        </div>
+      </div>
+      <div id="issues-list" class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>프로젝트</th>
+              <th>제목</th>
+              <th>상태</th>
+              <th>우선순위</th>
+              <th>담당자</th>
+              <th>갱신일</th>
+            </tr>
+          </thead>
+          <tbody id="issues-tbody"></tbody>
+        </table>
+      </div>
+      <div id="issues-pagination" class="pagination"></div>
+    </section>
+
+    <!-- 시간 기록 뷰 -->
+    <section id="view-time-entries" class="view">
+      <div class="section-header">
+        <h2>시간 기록</h2>
+        <div class="filters">
+          <select id="filter-time-project">
+            <option value="">전체 프로젝트</option>
+          </select>
+          <input type="date" id="filter-from" />
+          <input type="date" id="filter-to" />
+          <button id="btn-filter-time" class="btn-primary">조회</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>프로젝트</th>
+              <th>이슈</th>
+              <th>사용자</th>
+              <th>활동</th>
+              <th>시간</th>
+              <th>설명</th>
+            </tr>
+          </thead>
+          <tbody id="time-tbody"></tbody>
+        </table>
+      </div>
+      <div id="time-total" class="total-bar"></div>
+    </section>
+  </main>
+
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

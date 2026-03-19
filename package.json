@@ -1,0 +1,14 @@
+{
+  "name": "redmine-dashboard",
+  "version": "1.0.0",
+  "description": "Redmine 연동 웹 대시보드",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "node-fetch": "^2.7.0"
+  }
+}
